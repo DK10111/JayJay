@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jay Jay Sneakers</title>
+  <style>
+    /* Basic Reset & Styling */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0; padding: 0;
+      background: #f5f5f5;
+      color: #222;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: #111;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+    }
+    nav a {
+      color: #ddd;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #ff3c00;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 3rem 2rem;
+      background: linear-gradient(135deg, #058800, #87f067);
+      color: #fff;
+      align-items: center;
+      gap: 2rem;
+    }
+    .hero-left {
+      flex: 1 1 320px;
+    }
+    .woocommerce-icons img {
+      height: 30px;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+    .hero-text h1 {
+      font-size: 2.5rem;
+      margin: 0.5rem 0;
+    }
+    .highlight {
+      font-weight: 900;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+    .cta-button {
+      display: inline-block;
+      margin-top: 1rem;
+      background: #222;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+    .cta-button:hover {
+      background-color: #000;
+    }
+    .hero-right {
+      flex: 1 1 320px;
+      text-align: center;
+    }
+    .hero-img {
+      max-width: 40%;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Collection Section */
+    #collection {
+      max-width: 1200px;
+      margin: 3rem auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 2rem;
+      padding: 0 2rem;
+    }
+    .item {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .item img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      height: 200px;
+      object-fit: cover;
+    }
+    .item p {
+      font-weight: 700;
+      margin: 0.5rem 0;
+      font-size: 1.2rem;
+    }
+    .item span {
+      color: #ff3c00;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    select {
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 100%;
+      font-size: 1rem;
+    }
+    button {
+      background:  #4aff03;
+      border: none;
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background-color 0.3s ease;
+      width: 100%;
+    }
+    button:hover {
+      background:  #4aff03;
+    }
+
+    /* Floating Cart Button */
+    #cart-floating {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background:  #4aff03;
+      color: #fff;
+      border-radius: 50px;
+      padding: 0.75rem 1.5rem;
+      box-shadow: 0 5px 15px  #4aff03;
+      cursor: pointer;
+      font-weight: 700;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #cart-floating:hover {
+      background:  #4aff03;
+    }
+    #cart-count {
+      background: #222;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Checkout Section */
+    #checkout {
+      position: fixed;
+      top: 60px;
+      right: 20px;
+      width: 320px;
+      max-height: 80vh;
+      overflow-y: auto;
+      background: #fff;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      padding: 1rem 1.5rem;
+      border-radius: 15px;
+      display: none;
+      flex-direction: column;
+      z-index: 9999;
+    }
+    #checkout h2 {
+      margin-top: 0;
+      text-align: center;
+      color:  #000000;
+    }
+    #cart-items {
+      margin-bottom: 1rem;
+      min-height: 50px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.5rem;
+    }
+    .cart-item span {
+      font-weight: 600;
+    }
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: #ff0505;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-left: 10px;
+    }
+    #cart-total {
+      font-weight: 800;
+      font-size: 1.2rem;
+      text-align: right;
+      margin-bottom: 1rem;
+    }
+    #checkout button {
+      background: #25d366; /* WhatsApp green */
+      padding: 0.75rem;
+      border-radius: 30px;
+      font-weight: 700;
+      color: white;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1.1rem;
+      transition: background-color 0.3s ease;
+    }
+    #checkout button:hover {
+      background: #128c7e;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-right, .hero-left {
+        flex: 1 1 100%;
+      }
+      #checkout {
+        width: 90vw;
+        right: 5%;
+        top: auto;
+        bottom: 80px;
+        max-height: 50vh;
+      }
+    }
+    .hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-img {
+    max-width: 50%;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    animation: float 4s ease-in-out infinite;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hero-img:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.4);
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">Jay Jay Sneakers</div>
+    <nav>
+      <a href="#collection">Shop</a>
+      <a href="#" id="open-cart">Checkout</a>
+    </nav>
+  </div>
+  
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="woocommerce-icons">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732084.png" alt="Woo" />
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="Commerce" />
+      </div>
+      <div class="hero-text">
+        <h1><span class="highlight">Fresh</span> Kicks, Big Drip</h1>
+        <p>WE THE BEST AFFORDABLE KICKS FOR YOUR BUDGET</p>
+        <a href="#collection" class="cta-button">Shop Now</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img class="hero-img" src="images\485909095_548146958313427_3899305413455247522_n.jpeg" alt="Sneaker Hero" />
+    </div>
+  </section>
+
+  <section id="collection" class="collection">
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1606813903361-746e0f902c1c" alt="Air Max" />
+      <p>Air Max 97</p>
+      <span>R2500</span>
+      <select id="size1">
+        <option value="">Select Size</option>
+        <option value="UK3">UK3</option>
+        <option value="UK4">UK4</option>
+        <option value="UK5">UK5</option>
+        <option value="UK6">UK6</option>
+        <option value="UK7">UK7</option>
+        <option value="UK8">UK8</option>
+        <option value="UK9">UK9</option>
+        <option value="UK10">UK10</option>
+        <option value="UK11">UK11</option>
+      </select>
+      <button data-name="Air Max 97" data-price="2500" data-size-select="size1">Add to Cart</button>
+    </div>
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1600180758890-d3b7b09b8cc3" alt="Jordan 1" />
+      <p>Jordan 1 Retro</p>
+      <span>R3000</span>
+      <select id="size2">
+        <option value="">Select Size</option>
+        <option value="UK3">UK3</option>
+        <option value="UK4">UK4</option>
+        <option value="UK5">UK5</option>
+        <option value="UK6">UK6</option>
+        <option value="UK7">UK7</option>
+        <option value="UK8">UK8</option>
+        <option value="UK9">UK9</option>
+        <option value="UK10">UK10</option>
+        <option value="UK11">UK11</option>
+      </select>
+      <button data-name="Jordan 1 Retro" data-price="3000" data-size-select="size2">Add to Cart</button>
+    </div>
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1606813903361-746e0f902c1c" alt="Air Max" />
+      <p>Air Max 97</p>
+      <span>R2500</span>
+      <select id="size1">
+        <option value="">Select Size</option>
+        <option value="UK3">UK3</option>
+        <option value="UK4">UK4</option>
+        <option value="UK5">UK5</option>
+        <option value="UK6">UK6</option>
+        <option value="UK7">UK7</option>
+        <option value="UK8">UK8</option>
+        <option value="UK9">UK9</option>
+        <option value="UK10">UK10</option>
+        <option value="UK11">UK11</option>
+      </select>
+      <button data-name="Air Max 97" data-price="2500" data-size-select="size1">Add to Cart</button>
+    </div>
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1600180758890-d3b7b09b8cc3" alt="Jordan 1" />
+      <p>Jordan 1 Retro</p>
+      <span>R3000</span>
+      <select id="size2">
+        <option value="">Select Size</option>
+        <option value="UK3">UK3</option>
+        <option value="UK4">UK4</option>
+        <option value="UK5">UK5</option>
+        <option value="UK6">UK6</option>
+        <option value="UK7">UK7</option>
+        <option value="UK8">UK8</option>
+        <option value="UK9">UK9</option>
+        <option value="UK10">UK10</option>
+        <option value="UK11">UK11</option>
+      </select>
+      <button data-name="Jordan 1 Retro" data-price="3000" data-size-select="size2">Add to Cart</button>
+    </div>
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1606813903361-746e0f902c1c" alt="Air Max" />
+      <p>Air Max 97</p>
+      <span>R2500</span>
+      <select id="size1">
+        <option value="">Select Size</option>
+        <option value="UK3">UK3</option>
+        <option value="UK4">UK4</option>
+        <option value="UK5">UK5</option>
+        <option value="UK6">UK6</option>
+        <option value="UK7">UK7</option>
+        <option value="UK8">UK8</option>
+        <option value="UK9">UK9</option>
+        <option value="UK10">UK10</option>
+        <option value="UK11">UK11</option>
+      </select>
+      <button data-name="Air Max 97" data-price="2500" data-size-select="size1">Add to Cart</button>
+    </div>
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1600180758890-d3b7b09b8cc3" alt="Jordan 1" />
+      <p>Jordan 1 Retro</p>
+      <span>R3000</span>
+      <select id="size2">
+        <option value="">Select Size</option>
+        <option value="UK3">UK3</option>
+        <option value="UK4">UK4</option>
+        <option value="UK5">UK5</option>
+        <option value="UK6">UK6</option>
+        <option value="UK7">UK7</option>
+        <option value="UK8">UK8</option>
+        <option value="UK9">UK9</option>
+        <option value="UK10">UK10</option>
+        <option value="UK11">UK11</option>
+      </select>
+      <button data-name="Jordan 1 Retro" data-price="3000" data-size-select="size2">Add to Cart</button>
+    </div>
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1606813903361-746e0f902c1c" alt="Air Max" />
+      <p>Air Max 97</p>
+      <span>R2500</span>
+      <select id="size1">
+        <option value="">Select Size</option>
+        <option value="UK3">UK3</option>
+        <option value="UK4">UK4</option>
+        <option value="UK5">UK5</option>
+        <option value="UK6">UK6</option>
+        <option value="UK7">UK7</option>
+        <option value="UK8">UK8</option>
+        <option value="UK9">UK9</option>
+        <option value="UK10">UK10</option>
+        <option value="UK11">UK11</option>
+      </select>
+      <button data-name="Air Max 97" data-price="2500" data-size-select="size1">Add to Cart</button>
+    </div>
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1600180758890-d3b7b09b8cc3" alt="Jordan 1" />
+      <p>Jordan 1 Retro</p>
+      <span>R3000</span>
+      <select id="size2">
+        <option value="">Select Size</option>
+        <option value="UK3">UK3</option>
+        <option value="UK4">UK4</option>
+        <option value="UK5">UK5</option>
+        <option value="UK6">UK6</option>
+        <option value="UK7">UK7</option>
+        <option value="UK8">UK8</option>
+        <option value="UK9">UK9</option>
+        <option value="UK10">UK10</option>
+        <option value="UK11">UK11</option>
+      </select>
+      <button data-name="Jordan 1 Retro" data-price="3000" data-size-select="size2">Add to Cart</button>
+    </div>
+    
+  </section>
+
+  <!-- Floating Cart Button -->
+  <div id="cart-floating" title="View Cart" style="display:none;">
+    🛒 Cart <span id="cart-count">0</span>
+  </div>
+
+  <!-- Checkout Sidebar -->
+  <section id="checkout" class="checkout">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <div id="cart-total"></div>
+    <button id="checkout-btn">Send Order on WhatsApp</button>
+  </section>
+
+  <footer>
+    &copy; 2025 Jay Jay Sneakers. Built By Different Kind Web Designers.
+  </footer>
+
+  <script>
+    // Cart Data
+    let cart = [];
+
+    // Elements
+    const cartCount = document.getElementById('cart-count');
+    const cartFloating = document.getElementById('cart-floating');
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartTotalContainer = document.getElementById('cart-total');
+    const checkoutSection = document.getElementById('checkout');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const openCartLink = document.getElementById('open-cart');
+
+    // Update Cart UI
+    function updateCartUI() {
+      if(cart.length === 0) {
+        cartFloating.style.display = 'none';
+        cartItemsContainer.innerHTML = '<p>Your cart is empty.</p>';
+        cartTotalContainer.textContent = '';
+        return;
+      }
+
+      cartFloating.style.display = 'flex';
+      cartCount.textContent = cart.length;
+
+      // Render Cart Items
+      cartItemsContainer.innerHTML = '';
+      cart.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+
+        div.innerHTML = `
+          <span>${item.name} (Size: ${item.size})</span>
+          <span>R${item.price}</span>
+          <button class="remove-btn" data-index="${index}" title="Remove">&times;</button>
+        `;
+
+        cartItemsContainer.appendChild(div);
+      });
+
+      // Remove Item Handlers
+      document.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const i = parseInt(e.target.dataset.index);
+          cart.splice(i, 1);
+          updateCartUI();
+        });
+      });
+
+      // Calculate Total
+      const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
+      cartTotalContainer.textContent = `Total: R${total}`;
+    }
+
+    // Add to Cart Handler
+    document.querySelectorAll('button[data-name]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        const price = btn.dataset.price;
+        const sizeSelectId = btn.dataset.sizeSelect;
+        const sizeSelect = document.getElementById(sizeSelectId);
+        const size = sizeSelect.value;
+
+        if (!size) {
+          alert('Please select a size before adding to cart.');
+          sizeSelect.focus();
+          return;
+        }
+
+        // Add item to cart
+        cart.push({ name, price, size });
+        updateCartUI();
+
+        // Reset size select for convenience
+        sizeSelect.value = '';
+      });
+    });
+
+    // Floating Cart Click: Open Checkout
+    cartFloating.addEventListener('click', () => {
+      checkoutSection.style.display = checkoutSection.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    // "Checkout" Nav Link Click
+    openCartLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      checkoutSection.style.display = checkoutSection.style.display === 'flex' ? 'none' : 'flex';
+      if(cart.length === 0) {
+        alert("Your cart is empty. Please add some sneakers first!");
+      }
+    });
+
+    // Checkout: Send Order on WhatsApp
+    checkoutBtn.addEventListener('click', () => {
+      if(cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+
+      // Compose message
+      let message = 'Hello Jay Jay Sneakers! I would like to place an order:\n\n';
+      cart.forEach((item, i) => {
+        message += `${i+1}. ${item.name} - Size: ${item.size} - Price: R${item.price}\n`;
+      });
+      const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
+      message += `\nTotal: R${total}\n\nPlease let me know the next steps.`;
+
+      // Encode message for URL
+      const encodedMessage = encodeURIComponent(message);
+
+      // WhatsApp phone number (replace with your number with country code, no + or spaces)
+      const phoneNumber = '27614956188'; // Example: South African number "0761234567" as 27761234567
+
+      // Open WhatsApp chat
+      window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+
+      // Optionally clear cart after checkout
+      cart = [];
+      updateCartUI();
+      checkoutSection.style.display = 'none';
+    });
+
+    // Initial UI Update
+    updateCartUI();
+  </script>
+</body>
+</html>
